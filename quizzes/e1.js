@@ -48,7 +48,7 @@ POWI.add({
 });
 
 POWI.add({
-  id: 'e1-2', halbjahr: 'E1', kc: 'E1',
+  id: 'e1-2', halbjahr: 'E1', kc: 'E1.5',
   title: 'Migration und Integration',
   subtitle: 'Ursachen von Migration, Asyl und Staatsangehörigkeit, Integrationsdimensionen',
   questions: [

@@ -47,7 +47,7 @@ POWI.add({
 });
 
 POWI.add({
-  id: 'q3-2', halbjahr: 'Q3', kc: 'Q3',
+  id: 'q3-2', halbjahr: 'Q3', kc: 'Q3.2',
   title: 'Globalisierung und Welthandel',
   subtitle: 'Dimensionen der Globalisierung, Freihandel und Protektionismus, WTO, Lieferketten',
   questions: [

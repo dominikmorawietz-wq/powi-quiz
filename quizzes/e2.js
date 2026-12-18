@@ -1,5 +1,5 @@
 POWI.add({
-  id: 'e2-1', halbjahr: 'E2', kc: 'E2',
+  id: 'e2-1', halbjahr: 'E2', kc: 'E2.1 · E2.2',
   title: 'Markt, Preisbildung und Marktversagen',
   subtitle: 'Marktmodell, Marktformen, Funktionen des Preises, staatliche Eingriffe',
   questions: [
@@ -47,7 +47,7 @@ POWI.add({
 });
 
 POWI.add({
-  id: 'e2-2', halbjahr: 'E2', kc: 'E2',
+  id: 'e2-2', halbjahr: 'E2', kc: 'E2.1 · E2.3',
   title: 'Wachstum, Lebensqualität und Nachhaltigkeit',
   subtitle: 'BIP und alternative Wohlstandsindikatoren, Umweltpolitik, Emissionshandel',
   questions: [
