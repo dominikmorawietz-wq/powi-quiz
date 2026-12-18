@@ -53,7 +53,7 @@ In den **Einstellungen** (unten auf der Startseite) lassen sich der Tempo-Bonus,
 
 Insgesamt 133 Aufgaben, Stand der Fakten Dezember 2026. Grundlage ist das Kerncurriculum gymnasiale Oberstufe Politik und Wirtschaft (KCGO, Fassung vom 21.04.2026). Verbindlich sind in E1/E2 die Themenfelder 1–3, in Q1–Q3 die Themenfelder 1 und 2 (plus ein Themenfeld per Abiturerlass).
 
-Noch ohne eigenes Quiz: E1.2, E1.3, Q2.2 und Q3.1/Q3.2-Ergänzungen für den Leistungskurs.
+Noch ohne eigenes Quiz (verbindliche Themenfelder): E1.2, E1.3, E2.2 als eigenes Quiz und Q2.2.
 
 ## Veröffentlichen mit GitHub Pages
 
