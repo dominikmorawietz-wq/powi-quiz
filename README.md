@@ -39,21 +39,24 @@ In den **Einstellungen** (unten auf der Startseite) lassen sich der Tempo-Bonus,
 | Halbjahr | Themenfeld | Quiz |
 |---|---|---|
 | E1 | E1.1 | Leben und arbeiten in einer sich wandelnden Gesellschaft |
+| E1 | E1.2 | Herausforderungen des sozialen Wandels für die Politik |
+| E1 | E1.3 | Hineinwachsen in Gesellschaft – Politische Sozialisation |
 | E1 | E1.5 (mit Bezug zu E1.2) | Migration und Integration |
 | E2 | E2.1 · E2.2 | Markt, Preisbildung und Marktversagen |
 | E2 | E2.1 · E2.3 | Wachstum, Lebensqualität und Nachhaltigkeit |
 | Q1 | Q1.1 | Verfassung und Verfassungswirklichkeit |
 | Q1 | Q1.2 | Herausforderungen der Parteiendemokratie |
 | Q2 | Q2.1 | Konjunkturanalyse und Konjunkturpolitik |
+| Q2 | Q2.2 | Nachhaltiges Wachstum und fairer Wettbewerb |
 | Q2 | Q2.4 | Arbeitsmarkt- und Tarifpolitik |
 | Q3 | Q3.1 | Internationale Konflikte und Konfliktbearbeitung |
 | Q3 | Q3.2 | Globalisierung und Welthandel |
 | Q4 | Q4.1 | Das politische System Europas: Vertiefung und Erweiterung |
 | Q4 | Q4.2 | Chancen und Risiken der wirtschaftlichen Integration Europas |
 
-Insgesamt 133 Aufgaben, Stand der Fakten Dezember 2026. Grundlage ist das Kerncurriculum gymnasiale Oberstufe Politik und Wirtschaft (KCGO, Fassung vom 21.04.2026). Verbindlich sind in E1/E2 die Themenfelder 1–3, in Q1–Q3 die Themenfelder 1 und 2 (plus ein Themenfeld per Abiturerlass).
+Insgesamt 15 Quizze mit 166 Aufgaben, Stand der Fakten Dezember 2026. Grundlage ist das Kerncurriculum gymnasiale Oberstufe Politik und Wirtschaft (KCGO, Fassung vom 21.04.2026). Verbindlich sind in E1/E2 die Themenfelder 1–3, in Q1–Q3 die Themenfelder 1 und 2 (plus ein Themenfeld per Abiturerlass).
 
-Noch ohne eigenes Quiz (verbindliche Themenfelder): E1.2, E1.3, E2.2 als eigenes Quiz und Q2.2.
+Noch ohne eigenes Quiz (verbindliches Themenfeld): E2.2 (wird in den beiden E2-Quizzen mit abgedeckt).
 
 ## Veröffentlichen mit GitHub Pages
 

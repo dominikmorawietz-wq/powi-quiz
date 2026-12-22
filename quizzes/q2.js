@@ -57,6 +57,54 @@ POWI.add({
 });
 
 POWI.add({
+  id: 'q2-2', halbjahr: 'Q2', kc: 'Q2.2',
+  title: 'Nachhaltiges Wachstum und fairer Wettbewerb',
+  subtitle: 'Wachstumsfaktoren, Soziale Marktwirtschaft, angebotsorientierte Politik, Wettbewerbspolitik',
+  questions: [
+    { type: 'multi', q: 'Welche Faktoren bestimmen das langfristige Wirtschaftswachstum?',
+      options: ['Investitionen in den Kapitalstock', 'Technischer Fortschritt', 'Kurzfristige Stimmung der Konsumenten', 'Bildung und Qualifikation (Humankapital)'],
+      correct: [0, 1, 3], info: 'Kurzfristige Nachfrageschwankungen erklären die Konjunktur, nicht den langfristigen Wachstumstrend.' },
+    { type: 'single', q: 'Was bestimmt laut neoklassischem Wachstumsmodell (Solow) langfristig das Wachstum pro Kopf?',
+      options: ['Vor allem der technische Fortschritt', 'Vor allem die Staatsverschuldung', 'Vor allem die Höhe des Leitzinses', 'Vor allem die Exportquote'],
+      correct: 0, info: 'Mehr Kapital allein bringt wegen abnehmender Grenzerträge kein dauerhaftes Wachstum.' },
+    { type: 'sort', q: 'Soziale Marktwirtschaft oder freie Marktwirtschaft?',
+      categories: ['Soziale Marktwirtschaft', 'freie Marktwirtschaft'],
+      items: [
+        ['Pflichtversicherung gegen Krankheit und Arbeitslosigkeit', 0],
+        ['Der Staat schützt nur Eigentum und Verträge', 1],
+        ['Kartellverbot zum Schutz des Wettbewerbs', 0],
+        ['Tarifautonomie und Mitbestimmung', 0],
+        ['Laissez-faire: Der Markt regelt alles selbst', 1],
+        ['Keine staatliche Umverteilung von Einkommen', 1]
+      ], info: 'Leitidee nach Müller-Armack: das Prinzip der Freiheit auf dem Markt mit dem des sozialen Ausgleichs verbinden.' },
+    { type: 'match', q: 'Ordnet die Personen ihrer Rolle zu.',
+      pairs: [
+        ['Ludwig Erhard', 'Wirtschaftsminister, setzte die Soziale Marktwirtschaft politisch durch'],
+        ['Alfred Müller-Armack', 'Prägte den Begriff „Soziale Marktwirtschaft“'],
+        ['Walter Eucken', 'Ordoliberalismus: Der Staat setzt den Ordnungsrahmen'],
+        ['Adam Smith', 'Klassischer Liberalismus, „unsichtbare Hand“']
+      ], info: 'Der Ordoliberalismus der Freiburger Schule prägt bis heute das Wettbewerbsrecht.' },
+    { type: 'order', q: 'Bringt die Wirkungskette angebotsorientierter Politik in die richtige Reihenfolge.',
+      items: ['Steuern auf Unternehmensgewinne sinken', 'Renditeerwartungen steigen', 'Unternehmen investieren mehr', 'Produktivität und Produktion steigen', 'Mehr Beschäftigung und Wachstum'],
+      info: 'Kritik: Entlastungen können auch in Gewinnausschüttungen fließen, wenn die Nachfrage fehlt.' },
+    { type: 'estimate', q: 'Wie hoch ist der Körperschaftsteuersatz in Deutschland (2026)?', min: 0, max: 50, step: 1, correct: 15, tolerance: 0, unit: '%',
+      info: '15 % (plus Solidaritätszuschlag und Gewerbesteuer, insgesamt rund 30 %). Beschlossen ist eine schrittweise Senkung auf 10 % bis 2032.' },
+    { type: 'cloze', q: 'Ergänzt die Unterscheidung.',
+      text: '[[Ordnungspolitik|Prozesspolitik|Geldpolitik]] setzt die dauerhaften Rahmenbedingungen des Wirtschaftens, z. B. das Wettbewerbsrecht. [[Prozesspolitik|Ordnungspolitik|Sozialpolitik]] greift dagegen kurzfristig in den Wirtschaftsablauf ein, z. B. mit Konjunkturprogrammen.',
+      info: 'Ordnungspolitik = Spielregeln festlegen, Prozesspolitik = in das laufende Spiel eingreifen.' },
+    { type: 'tf', q: 'Das Bundeskartellamt kann eine Fusion untersagen, wenn sie wirksamen Wettbewerb erheblich behindern würde.',
+      correct: true, info: 'In Ausnahmefällen kann der Bundeswirtschaftsminister die Fusion trotzdem erlauben (Ministererlaubnis).' },
+    { type: 'text', q: 'Wie heißt die Kennzahl „Arbeitskosten je produzierter Einheit“, mit der die Wettbewerbsfähigkeit von Standorten verglichen wird?',
+      accept: ['Lohnstückkosten', 'Lohnstueckkosten'], info: 'Hohe Löhne sind kein Nachteil, solange die Produktivität entsprechend hoch ist.' },
+    { type: 'single', q: 'Wer führt in der EU Wettbewerbsverfahren gegen große Digitalkonzerne, z. B. nach dem Digital Markets Act?',
+      options: ['Die Europäische Kommission', 'Das Europäische Parlament', 'Die Europäische Zentralbank', 'Der Europäische Rat'],
+      correct: 0, info: 'Die Kommission kann Bußgelder von bis zu 10 % des weltweiten Jahresumsatzes verhängen (bei Wiederholung bis zu 20 %).' },
+    { type: 'scale', q: 'Positioniert euch: Steuersenkungen für Unternehmen sind der beste Weg zu mehr Wachstum.',
+      left: 'stimme gar nicht zu', right: 'stimme voll zu', steps: 5 }
+  ]
+});
+
+POWI.add({
   id: 'q2-4', halbjahr: 'Q2', kc: 'Q2.4',
   title: 'Arbeitsmarkt- und Tarifpolitik',
   subtitle: 'Arten von Arbeitslosigkeit, Tarifautonomie, Arbeitskampf, Mindestlohn',
