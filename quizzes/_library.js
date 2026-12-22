@@ -9,6 +9,7 @@
       kc: 'Q1.1',                 // Themenfeld laut KCGO (Kürzel)
       title: 'Verfassung und Verfassungswirklichkeit',
       subtitle: 'Kurzbeschreibung',
+      phase: 'einstieg',          // optional: 'einstieg' oder 'sicherung' (Standard)
       questions: [ ...Fragen... ]
     }
 
@@ -24,6 +25,7 @@
              Lückentext: erste Option in [[...]] ist richtig, wird gemischt
     estimate { min, max, step, correct, tolerance, unit }      Schätzfrage mit Schieberegler
     text     { accept:['Antwort','Variante'] }                 Begriff eintippen (Tippfehler werden toleriert)
+    poll     { options:[...2-4] }                              Umfrage/Meinungsbild, ohne Punkte
     scale    { left:'...', right:'...', steps:5 }               Positionierung, ohne Punkte
     open     { }                                               Freitext, ohne Punkte (Antworten erscheinen vorne)
 */

@@ -1,12 +1,12 @@
 # PoWi-Quiz Live
 
-Ein Live-Quiz für die Sicherung am Ende einer Unterrichtseinheit in Politik und Wirtschaft (Oberstufe Hessen), ähnlich wie Kahoot. Die Fragen erscheinen am Beamer, die Schülerinnen und Schüler antworten auf dem Handy, am Ende gibt es eine Rangliste, ein Siegertreppchen und eine Auswertung, bei welchen Aufgaben es noch hakt.
+Ein Live-Quiz für den Einstieg in eine Unterrichtseinheit und für die Sicherung an ihrem Ende, in Politik und Wirtschaft (Oberstufe Hessen), ähnlich wie Kahoot. Die Fragen erscheinen am Beamer, die Schülerinnen und Schüler antworten auf dem Handy, am Ende gibt es eine Rangliste, ein Siegertreppchen und eine Auswertung, bei welchen Aufgaben es noch hakt.
 
 Die App läuft komplett im Browser und lässt sich kostenlos über **GitHub Pages** veröffentlichen. Man braucht keinen eigenen Server, kein Konto für die Schülerinnen und Schüler und keine App-Installation.
 
 ## So läuft eine Stunde ab
 
-1. Die Seite am Lehrerrechner öffnen, Halbjahr (E1 bis Q4) wählen und beim gewünschten Quiz **„Live starten“** anklicken.
+1. Die Seite am Lehrerrechner öffnen, oben **Einstieg** oder **Sicherung** wählen, dann das Halbjahr (E1 bis Q4) und beim gewünschten Quiz **„Live starten“** anklicken.
 2. Am Beamer erscheinen ein QR-Code und ein Raum-Code. Die Klasse scannt den QR-Code und gibt einen Spitznamen ein.
 3. Mit **„Quiz starten“** geht es los. Jede Aufgabe hat einen Timer. Sobald alle geantwortet haben oder die Zeit abgelaufen ist, wird aufgelöst (oder per Klick auf „Auflösen“).
 4. Nach jeder Aufgabe erscheinen die Lösung, eine kurze **„Merke“-Erklärung** und auf Wunsch der Zwischenstand. Auf dem Handy steht jeweils „Richtig“, „Teilweise richtig“ oder „Leider falsch“ mit Punkten und Platz.
@@ -29,10 +29,17 @@ Die App läuft komplett im Browser und lässt sich kostenlos über **GitHub Page
 | Begriff gesucht | Begriff eintippen (kleine Tippfehler zählen als richtig) | ja |
 | Positioniert euch | Skala 1 bis 5, vorne als Balkendiagramm | nein (Urteilsbildung) |
 | Offene Frage | Freitext, vorne anonym als Kärtchen | nein |
+| Umfrage | Bis zu vier Antworten zur Wahl, vorne als Meinungsbild in Prozent | nein |
 
 Punkte: bis zu 1000 je Aufgabe, mit **Tempo-Bonus** für schnelle Antworten (abschaltbar) und +100 ab drei richtigen Antworten in Folge. Die Rangliste sortiert nach Punkten, bei Gleichstand nach Zahl der richtigen Antworten.
 
 In den **Einstellungen** (unten auf der Startseite) lassen sich der Tempo-Bonus, die Bearbeitungszeit (bis „ohne Zeitlimit“), eine zufällige Reihenfolge der Fragen und der Verbindungsserver einstellen.
+
+## Einstiegsquizze
+
+Zu jedem Themenfeld mit Sicherungsquiz gibt es ein Einstiegsquiz (15 Quizze, 135 Aufgaben). Sie aktivieren Vorwissen aus der Sekundarstufe I und dem Alltag, erheben ein Meinungsbild (Umfrage, Positionierung) und machen mit überraschenden Zahlen neugierig (Schätzfragen). Statt „Merke“ steht nach dem Auflösen „Gut zu wissen“, am Ende heißt die Auswertung „Was wussten wir schon?“.
+
+**Vorher-Nachher-Vergleich:** Die Positionierung („Positioniert euch“) im Einstiegsquiz ist jeweils wortgleich mit der im Sicherungsquiz derselben Einheit. Ein Foto vom Balkendiagramm am Anfang der Einheit lässt sich am Ende mit dem neuen Ergebnis vergleichen: Hat sich das Urteil der Klasse verändert?
 
 ## Enthaltene Quizze (Sicherung)
 
@@ -95,6 +102,8 @@ Jedes Quiz ist ein Eintrag in `quizzes/*.js`. Der Aufbau und alle Aufgabentypen 
 ```
 
 Die erste Option in `[[...]]` ist die richtige. Die App mischt die Optionen.
+
+Ein Quiz wird zum Einstiegsquiz, wenn es das Feld `phase: 'einstieg'` hat (ohne das Feld gilt es als Sicherung). Die Einstiegsquizze stehen in `quizzes/einstieg.js`.
 
 Neue Dateien in `index.html` als `<script>` eintragen. Alternativ lässt sich ein Quiz als JSON-Datei über **Einstellungen → Eigenes Quiz importieren** laden; es bleibt dann nur in diesem Browser gespeichert.
 

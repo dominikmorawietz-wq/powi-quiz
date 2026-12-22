@@ -78,6 +78,7 @@ const TYPES = {
   cloze:    { label: 'Lückentext', icon: '▭', time: 45, scored: true },
   estimate: { label: 'Schätzfrage', icon: '≈', time: 25, scored: true },
   text:     { label: 'Begriff gesucht', icon: '✎', time: 30, scored: true },
+  poll:     { label: 'Umfrage', icon: '📊', time: 25, scored: false },
   scale:    { label: 'Positioniert euch', icon: '⟷', time: 25, scored: false },
   open:     { label: 'Offene Frage', icon: '💬', time: 60, scored: false }
 };
@@ -86,7 +87,7 @@ const TYPES = {
 function prepare(q) {
   const pub = { type: q.type, q: q.q, img: q.img || null };
   switch (q.type) {
-    case 'single': case 'multi': pub.options = q.options; break;
+    case 'single': case 'multi': case 'poll': pub.options = q.options; break;
     case 'tf': pub.options = ['Richtig', 'Falsch']; break;
     case 'order': { const p = shuffledIdx(q.items.length); pub.items = p.map(i => ({ id: i, t: q.items[i] })); break; }
     case 'match': {
@@ -229,6 +230,11 @@ let G = null; // laufendes Spiel (Lehrkraft)
 function hostHome(selHj) {
   const hjKeys = Object.keys(POWI.halbjahre);
   let current = selHj || sessionStorage.getItem('powiquiz-hj') || 'Q1';
+  let phase = sessionStorage.getItem('powiquiz-phase') || 'sicherung';
+  const phaseOf = q => q.phase === 'einstieg' ? 'einstieg' : 'sicherung';
+  const PH = { einstieg: { label: 'Einstieg', icon: '🚀', hint: 'Vorwissen aktivieren, Meinungsbild erheben, neugierig machen' },
+               sicherung: { label: 'Sicherung', icon: '🏁', hint: 'Am Ende der Einheit: Was sitzt, wo hakt es noch?' } };
+  const phaseBar = h('div', { class: 'phase-switch', role: 'tablist' });
   const grid = h('div', { class: 'quiz-grid' });
   const tabs = h('div', { class: 'hj-tabs', role: 'tablist' });
   const hjHead = h('div', { class: 'hj-head' });
@@ -242,13 +248,14 @@ function hostHome(selHj) {
       h('div', { class: 'hj-badge' }, k),
       h('div', null, h('div', { class: 'eyebrow' }, 'Kurshalbjahr ' + k), h('h2', null, hj.title))
     );
-    const list = allQuizzes().filter(q => q.halbjahr === k);
-    grid.replaceChildren(...(list.length ? list.map(quizCard) : [h('p', { class: 'muted' }, 'Für dieses Halbjahr gibt es noch keine Quizze.')]));
+    phaseBar.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.p === phase));
+    const list = allQuizzes().filter(q => q.halbjahr === k && phaseOf(q) === phase);
+    grid.replaceChildren(...(list.length ? list.map(quizCard) : [h('p', { class: 'muted' }, 'Für dieses Halbjahr gibt es noch keine ' + PH[phase].label + 'squizze.')]));
   }
   function quizCard(qz) {
     const types = [...new Set(qz.questions.map(q => q.type))];
     return h('article', { class: 'quiz-card', style: { '--img': `url(${POWI.halbjahre[qz.halbjahr].img})` } },
-      h('div', { class: 'quiz-card-img' }, h('span', { class: 'kc' }, qz.kc || qz.halbjahr), qz.custom ? h('span', { class: 'kc custom' }, 'eigenes') : null),
+      h('div', { class: 'quiz-card-img' }, h('span', { class: 'kc' }, qz.kc || qz.halbjahr), phaseOf(qz) === 'einstieg' ? h('span', { class: 'kc phase' }, '🚀 Einstieg') : null, qz.custom ? h('span', { class: 'kc custom' }, 'eigenes') : null),
       h('div', { class: 'quiz-card-body' },
         h('h3', null, qz.title),
         qz.subtitle ? h('p', { class: 'muted' }, qz.subtitle) : null,
@@ -261,6 +268,8 @@ function hostHome(selHj) {
       )
     );
   }
+  Object.entries(PH).forEach(([key, v]) => phaseBar.append(h('button', { 'data-p': key, role: 'tab', onclick: () => { phase = key; sessionStorage.setItem('powiquiz-phase', key); show(current); } },
+    h('b', null, v.icon + ' ' + v.label), h('small', null, v.hint))));
   hjKeys.forEach(k => tabs.append(h('button', { 'data-k': k, role: 'tab', onclick: () => show(k), style: { '--c': POWI.halbjahre[k].color } }, k)));
 
   const resume = loadSaved();
@@ -268,8 +277,8 @@ function hostHome(selHj) {
     h('header', { class: 'hero' },
       h('div', { class: 'hero-text' },
         h('div', { class: 'logo' }, h('span', { class: 'logo-mark' }, '?!'), 'PoWi-Quiz ', h('em', null, 'Live')),
-        h('h1', null, 'Sicherung mit dem Handy – ', h('span', { class: 'hl' }, 'wer hat am meisten drauf?')),
-        h('p', null, 'Quiz auswählen, QR-Code zeigen, die Klasse antwortet auf dem Handy. Am Ende gibt es Rangliste, Siegertreppchen und eine Auswertung, wo es noch hakt.')
+        h('h1', null, 'Einstieg und Sicherung mit dem Handy – ', h('span', { class: 'hl' }, 'die ganze Klasse ist dabei.')),
+        h('p', null, 'Quiz auswählen, QR-Code zeigen, die Klasse antwortet auf dem Handy. Zum Einstieg: Vorwissen und Meinungsbild. Zur Sicherung: Rangliste, Siegertreppchen und eine Auswertung, wo es noch hakt.')
       ),
       heroArt()
     ),
@@ -277,7 +286,7 @@ function hostHome(selHj) {
       h('button', { class: 'btn primary', onclick: () => resumeGame(resume) }, 'Fortsetzen'),
       h('button', { class: 'btn ghost', onclick: () => { localStorage.removeItem('powiquiz-game'); hostHome(current); } }, 'Verwerfen')) : null,
     h('main', { class: 'home' },
-      tabs, hjHead, grid,
+      phaseBar, tabs, hjHead, grid,
       settingsPanel(),
       h('p', { class: 'footnote' }, 'Inhalte orientiert am Kerncurriculum Politik und Wirtschaft (KCGO) Hessen. Schülerinnen und Schüler nutzen nur einen Spitznamen; es werden keine Daten gespeichert, nur kurz über einen öffentlichen Relay-Server weitergeleitet.')
     )
@@ -550,11 +559,12 @@ function questionBody(pub, q, mode) {
   const R = mode === 'reveal';
   const counts = R ? countAnswers(q, pub) : null;
   switch (pub.type) {
-    case 'single': case 'tf': case 'multi': {
-      const correct = q ? (q.type === 'multi' ? q.correct : q.type === 'tf' ? [q.correct ? 0 : 1] : [q.correct]) : [];
+    case 'single': case 'tf': case 'multi': case 'poll': {
+      const poll = pub.type === 'poll';
+      const correct = q && !poll ? (q.type === 'multi' ? q.correct : q.type === 'tf' ? [q.correct ? 0 : 1] : [q.correct]) : [];
       const total = R ? Object.keys(G.answers).length : 0;
       return h('div', { class: 'tiles n' + pub.options.length + (pub.type === 'tf' ? ' tf' : '') },
-        pub.options.map((o, i) => h('div', { class: 'tile c' + i + (R ? (correct.includes(i) ? ' right' : ' dim') : '') },
+        pub.options.map((o, i) => h('div', { class: 'tile c' + i + (R ? (poll ? ' poll-r' : correct.includes(i) ? ' right' : ' dim') : ''), style: R && poll ? { '--share': pct(counts[i] || 0, total) + '%' } : null },
           shape(i), h('span', { class: 'tile-text' }, o),
           R ? h('span', { class: 'tile-count' }, (counts[i] || 0), h('small', null, ' · ' + pct(counts[i] || 0, total) + '%')) : null,
           R && correct.includes(i) ? h('span', { class: 'check' }, '✓') : null
@@ -628,7 +638,7 @@ function questionBody(pub, q, mode) {
 
 function countAnswers(q, pub) {
   const c = {};
-  if (['single', 'tf'].includes(pub.type)) Object.values(G.answers).forEach(a => { c[a.a] = (c[a.a] || 0) + 1; });
+  if (['single', 'tf', 'poll'].includes(pub.type)) Object.values(G.answers).forEach(a => { c[a.a] = (c[a.a] || 0) + 1; });
   if (pub.type === 'multi') Object.values(G.answers).forEach(a => (a.a || []).forEach(i => { c[i] = (c[i] || 0) + 1; }));
   return c;
 }
@@ -676,7 +686,7 @@ function hostReveal() {
       h('div', { class: 'q-head' }, typeBadge(q), T.scored && G.live ? h('span', { class: 'rate' }, pct(last.ok, last.players) + ' % vollständig richtig') : null),
       h('h1', { class: 'q-text small' }, G.pub.q),
       h('div', { class: 'q-body' }, questionBody(G.pub, q, 'reveal')),
-      q.info ? h('div', { class: 'info' }, h('b', null, 'Merke: '), q.info) : null,
+      q.info ? h('div', { class: 'info' }, h('b', null, G.quiz.phase === 'einstieg' ? 'Gut zu wissen: ' : 'Merke: '), q.info) : null,
       h('div', { class: 'q-foot' },
         h('div'), h('div'),
         G.live && T.scored ? h('button', { class: 'btn primary big', onclick: () => { G.phase = 'board'; broadcast(); renderHost(); } }, 'Rangliste ▸')
@@ -728,7 +738,7 @@ function hostEnd() {
       h('div', { class: 'end-grid' },
         G.live && ranking.length ? h('details', { class: 'panel' }, h('summary', null, 'Gesamte Rangliste (' + ranking.length + ')'),
           h('ol', { class: 'ranking compact' }, ranking.map((p, i) => h('li', null, h('span', { class: 'rk' }, i + 1), h('span', { class: 'nm' }, p.name), h('span', { class: 'muted' }, p.correct + '/' + scoredQs.length), h('span', { class: 'sc' }, p.score))))) : null,
-        G.live ? h('div', { class: 'panel' }, h('h3', null, 'Wo hakt es noch?'),
+        G.live ? h('div', { class: 'panel' }, h('h3', null, G.quiz.phase === 'einstieg' ? 'Was wussten wir schon?' : 'Wo hakt es noch?'),
           h('ul', { class: 'diag' }, G.history.map((x, i) => x.scored ? h('li', null,
             h('div', { class: 'diag-bar' }, h('i', { style: { width: pct(x.ok, x.players) + '%', background: pct(x.ok, x.players) < 50 ? 'var(--bad)' : pct(x.ok, x.players) < 75 ? 'var(--warn)' : 'var(--good)' } })),
             h('span', { class: 'diag-p' }, pct(x.ok, x.players) + '%'), h('span', { class: 'diag-q' }, (i + 1) + '. ' + x.q)) : null)),
@@ -849,7 +859,7 @@ function student(room, brokerIdx) {
     const submitBtn = (label, fn) => h('button', { class: 'btn primary big block submit', onclick: fn }, label || 'Antwort abgeben');
     const complete = arr => !arr.some(v => v == null) || confirm('Du hast noch nicht alles ausgefüllt. Trotzdem abgeben?');
     switch (p.type) {
-      case 'single': case 'tf':
+      case 'single': case 'tf': case 'poll':
         body = h('div', { class: 's-tiles n' + p.options.length + (p.type === 'tf' ? ' tf' : '') },
           p.options.map((o, i) => h('button', { class: 'tile c' + i, onclick: () => submit(i) }, shape(i), h('span', { class: 'tile-text' }, o))));
         break;
