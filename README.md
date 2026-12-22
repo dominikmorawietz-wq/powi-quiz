@@ -73,6 +73,10 @@ Unpassende Spitznamen lassen sich in der Lobby antippen und entfernen.
 
 **Falls es im Schul-WLAN nicht klappt:** Manche Schulfilter sperren die Ports 8884/8084/8081. Dann in den Einstellungen einen anderen Server wählen. Die App wechselt in der Lobby nach 8 Sekunden ohne Verbindung auch selbst. Schülerinnen und Schüler können außerdem mobile Daten nutzen. Als Notlösung gibt es den Modus „Nur Beamer“.
 
+## Als App auf dem Desktop
+
+Die Seite ist eine installierbare Web-App. In **Chrome** oder **Edge** die Adresse öffnen und rechts in der Adressleiste auf das Symbol „App installieren“ klicken (Edge: alternativ Menü „…“ → Apps → „Diese Website als App installieren“). Danach liegt „PoWi-Quiz“ mit eigenem Symbol auf dem Desktop und im Startmenü und öffnet sich in einem eigenen Fenster. Neue Quizze kommen automatisch an, weil die App immer zuerst die aktuelle Version aus dem Netz lädt.
+
 ## Testen ohne Internet
 
 `index.html?local=1` öffnen, Quiz live starten und den Beitrittslink in weiteren Tabs **desselben Browsers** öffnen. Jeder Tab spielt dann ein Handy (Kommunikation über `BroadcastChannel`, kein Server nötig).
