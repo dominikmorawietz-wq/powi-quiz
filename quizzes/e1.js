@@ -175,7 +175,7 @@ POWI.add({
       accept: ['Assimilation', 'Assimilierung'],
       info: 'Gegenmodelle: Multikulturalismus (Nebeneinander der Kulturen) und Integration als wechselseitige Annäherung.' },
     { type: 'estimate', q: 'Welcher Anteil der Bevölkerung in Deutschland hat eine Einwanderungsgeschichte (selbst oder beide Eltern seit 1950 eingewandert)?', min: 0, max: 60, step: 1, correct: 25, tolerance: 3, unit: '%',
-      info: 'Laut Mikrozensus 2024 gut ein Viertel. Nach der älteren, weiteren Definition „Migrationshintergrund“ knapp 30 %.' },
+      info: 'Laut Mikrozensus 2025 gut ein Viertel (26 %, 21,8 Millionen Menschen). Nach der älteren, weiteren Definition „Migrationshintergrund“ rund 31 %.' },
     { type: 'multi', q: 'Was gilt nach dem reformierten Staatsangehörigkeitsrecht (Stand 2026)?',
       options: ['Mehrstaatigkeit ist grundsätzlich erlaubt', 'Einbürgerung ist in der Regel nach 5 Jahren rechtmäßigem Aufenthalt möglich', '„Turbo-Einbürgerung“ schon nach 3 Jahren bei besonderen Integrationsleistungen', 'Deutschkenntnisse sind für die Einbürgerung nicht nötig'],
       correct: [0, 1], info: 'Die Reform von 2024 erlaubte Mehrstaatigkeit und verkürzte die Frist auf 5 Jahre. Die 3-Jahres-Regel hat der Bundestag 2025 wieder abgeschafft.' },
